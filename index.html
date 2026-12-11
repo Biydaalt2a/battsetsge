@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Математикийн түүх</title>
+<meta name="claude:search" content="Математикийн түүхийн интерактив цагийн шугам. Жилээ сонгоход тухайн үеийн математикийн нээлт, хөгжил гарч ирнэ. Монгол хэлтэй, гүйдэг сумтай, цагийн хуваарь шиг харагдана.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f1e7;--fg:#1d2433;--mut:#6b7280;--card:#ffffff;--ac:#b4472c;--ac2:#e0a43a;--bd:#e6dece;--sh:0 4px 16px rgba(60,40,10,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--fg:#ece9e1;--mut:#9aa3b2;--card:#1a2130;--ac:#f0916f;--ac2:#e8bd5c;--bd:#2a3347;--sh:0 4px 16px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141c;--fg:#ece9e1;--mut:#9aa3b2;--card:#1a2130;--ac:#f0916f;--ac2:#e8bd5c;--bd:#2a3347;--sh:0 4px 16px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:720px;margin:0 auto;padding:0 0 48px}
+.hero{padding:22px 18px 8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:1.75rem;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0;font-size:.98rem}
+.panel{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin:12px 12px 0;padding:14px 16px 12px;border-radius:20px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh)}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.year{font-family:Georgia,"Times New Roman",serif;font-size:2.4rem;font-weight:700;line-height:1.1;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.era{color:var(--mut);font-size:.9rem;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:6px 0 0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:4px solid var(--ac);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--ac)}
+.tools{padding:14px 16px 0}
+.row{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.lbl{color:var(--mut);font-size:.85rem}
+input[type=number],select{height:42px;padding:0 10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--fg);font-size:16px}
+input[type=number]{width:104px}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 6px;margin:0 -16px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+button.j{flex:none;min-height:40px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:0 16px;cursor:pointer;font:inherit;font-size:.9rem}
+button.j:active{background:var(--ac);color:#fff;border-color:var(--ac)}
+section{padding:0 16px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;margin:26px 0 12px}
+.ev{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px 16px 16px 20px;margin-bottom:12px;box-shadow:var(--sh);overflow:hidden;animation:in .35s ease both}
+.ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--ac),var(--ac2))}
+.ev small{display:block;color:var(--mut);font-size:.8rem;margin-bottom:4px}
+.ev b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;margin-bottom:4px}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .j{min-height:36px;padding:0 12px;font-size:.82rem}
+.note{color:var(--mut);font-size:.88rem}
+@media (prefers-reduced-motion:reduce){.ev{animation:none}}
+.tabs{display:flex;gap:8px;padding:14px 12px 0}
+.tab{flex:1;min-height:44px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:14px;font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
+.q{font-size:1.02rem;margin:0 0 8px}
+details{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+summary{cursor:pointer;font-weight:600;color:var(--ac);min-height:24px}
+details p{margin:8px 0 0}
+.tg{display:inline-block;font-size:.75rem;color:var(--ac);border:1px solid var(--ac);border-radius:999px;padding:1px 10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<main>
+<nav class="tabs"><button class="tab on" data-t="v1">📜 Түүх</button><button class="tab" data-t="v2">📝 ЭЕШ</button></nav>
+<div id="v1">
+<div class="hero"><h1>📐 Математикийн түүх</h1>
+<p class="sub">Жилээ сонго, тэр үеийн нээлтүүд гарч ирнэ.</p></div>
+<div class="panel">
+<div class="top"><div class="year" id="yr"></div><div class="era" id="era"></div></div>
+<input type="range" id="sl" min="-3000" max="2025" value="-300" step="1" aria-label="Жил">
+</div>
+<div class="tools">
+<div class="row"><input type="number" id="num" min="0" max="3000" inputmode="numeric" aria-label="Жил оруулах"><select id="bc"><option value="-1">МЭӨ</option><option value="1">МЭ</option></select><span class="lbl">жил оруулах</span></div>
+<div class="scroll" id="jumps"></div>
+</div>
+<section>
+<h2 id="h1"></h2>
+<div id="now"></div>
+<h2>Тэр жил хүртэлх ахиц</h2>
+<div class="note" id="cnt"></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="chips" id="past" style="margin-top:12px"></div>
+</section>
+<section><p class="note" style="margin-top:32px">Он цагууд ойролцоо. Эртний нээлтүүдийн жилийг түүхчид нарийн тогтоодоггүй.</p>
+</section>
+</div>
+<div id="v2" hidden>
+<div class="hero"><h1>📝 ЭЕШ: математик</h1>
+<p class="sub">Сэдвээ сонгоод бодлого бод, дараа нь «Хариу ба бодолт»-ыг нээж шалга.</p></div>
+<div class="tools"><div class="scroll" id="tp"></div></div>
+<section id="pl"></section>
+<section><p class="note" style="margin-top:24px">Эдгээр нь ЭЕШ-ийн хэлбэрээр зохиосон дасгал бодлого бөгөөд албан ёсны шалгалтын материал биш. Өмнөх жилүүдийн жинхэнэ хувилбар, хариуг Боловсролын үнэлгээний төвийн албан ёсны сайтаас аваарай.</p></section>
+</div>
+</main>
+<script>
+const E=[
+[-3000,"Египет, Шумер","Тооллын анхны систем","Тоо тэмдэглэх тэмдэгтүүд гарч, арилжаа, татвар, газрын хэмжилтэд хэрэглэгдэв."],
+[-1800,"Вавилон","60-тын тооллын систем","Цаг, өнцгийг 60-аар хуваадаг уламжлал эндээс гарсан. Квадрат тэгшитгэл бодож, Пифагорын гурвалсан тоог мэддэг байв."],
+[-1650,"Египет","Ринд папирус","Бутархай, талбай, эзлэхүүний бодлогууд бүхий хамгийн эртний сурах бичгүүдийн нэг."],
+[-600,"Грек","Фалес: геометрийн нотолгоо","Тодорхой дүгнэлтийг логикоор нотлох санааг анх дэвшүүлсэн."],
+[-530,"Грек","Пифагорын теорем","Тэгш өнцөгт гурвалжны урт талуудын хоорондын хамаарал a² + b² = c²."],
+[-300,"Грек","Евклидийн «Элементүүд»","Геометрийг аксиом ба нотолгоонд суурилуулсан, олон зууны турш сурах бичиг болсон бүтээл."],
+[-250,"Грек","Архимед: π ба эзлэхүүн","π-г нарийн ойролцоолж, бөмбөрцгийн эзлэхүүнийг олж, хөшүүргийн зарчмыг гаргасан."],
+[-240,"Грек","Эратосфений шигшүүр","Анхны тоонуудыг олох энгийн, үр дүнтэй арга."],
+[-200,"Хятад","«Математикийн есөн бүлэг»","Шугаман тэгшитгэлийн систем, сөрөг тоог хэрэглэсэн эртний Хятадын математик."],
+[628,"Энэтхэг","Брахмагупта: тэг ба сөрөг тоо","Тэгийг тоо болгон авч, түүнтэй үйлдэл хийх дүрмийг анх бичсэн."],
+[820,"Багдад","Аль-Хорезми: алгебр","«Алгебр» гэдэг үг түүний бүтээлээс гарсан. «Алгоритм» гэдэг үг нь түүний нэрнээс үүссэн."],
+[1202,"Итали","Фибоначчи: Хинду-Араб цифр","«Liber Abaci» ном Европт 0–9 цифрийг таниулж, Фибоначчийн дарааллыг дэлгэрүүлсэн."],
+[1637,"Франц","Декарт: координатын систем","Алгебр ба геометрийг холбож, график зурах үндсийг тавьсан."],
+[1665,"Англи, Герман","Ньютон, Лейбниц: матан","Дифференциал ба интегралын тооцоо. Физик, инженерчлэлийн суурь болсон."],
+[1736,"Орос, Швейцарь","Эйлер: графын онол","Кёнигсбергийн долоон гүүрний бодлогыг бодож, графын онолыг үндэслэсэн."],
+[1801,"Герман","Гаусс: тооны онол","Disquisitiones Arithmeticae бүтээл тооны онолыг орчин үеийн хэлбэрт оруулсан."],
+[1854,"Англи","Буль: логикийн алгебр","Үнэн ба худлыг 1 ба 0-ээр илэрхийлж, компьютерийн логикийн үндэс болсон."],
+[1859,"Герман","Риманы таамаглал","Анхны тоонуудын тархалттай холбоотой, өнөөг хүртэл батлагдаагүй алдартай асуудал."],
+[1874,"Герман","Кантор: олонлогийн онол","Төгсгөлгүй олонлогуудыг харьцуулж, төгсгөлгүйн янз бүрийн хэмжээг нээсэн."],
+[1931,"Австри","Гёделийн бүрэн бус байдлын теорем","Аль ч хангалттай хүчтэй системд батлах боломжгүй үнэн тохиолдол байдгийг харуулсан."],
+[1936,"Англи","Тьюринг: тооцооллын онол","Тьюрингийн машин нь тооцоолох гэж юу болохыг тодорхойлж, компьютерийн онолыг үндэслэсэн."],
+[1976,"АНУ","Дөрвөн өнгөний теорем","Компьютер ашиглан батлагдсан анхны томоохон теоремуудын нэг."],
+[1995,"Англи","Уайлс: Фермагийн сүүлчийн теорем","350 гаруй жил нээлттэй байсан бодлогыг шийдсэн."],
+[2003,"Орос","Перельман: Пуанкарегийн таамаглал","Мянганы шагналын долоон бодлогын нэгийг шийдсэн."]
+];
+const $=id=>document.getElementById(id);
+const fy=y=>y<0?"МЭӨ "+(-y):"МЭ "+y;
+const eras=[[-1000,"Эртний соёл иргэншил"],[500,"Эртний Грек, Ромын үе"],[1400,"Дундад зуун, Исламын алтан үе"],[1700,"Сэргэн мандалт"],[1900,"Шинэ үеийн математик"],[9999,"Орчин үе"]];
+const eraOf=y=>eras.find(e=>y<e[0])[1];
+function card(e,y){const d=e[0]-y;const rel=d===0?"яг энэ жил":d<0?(-d)+" жилийн өмнө":d+" жилийн дараа";return `<div class="ev"><small>${fy(e[0])} · ${e[1]} · ${rel}</small><b>${e[2]}</b>${e[3]}</div>`}
+function render(y){
+ $("yr").textContent=fy(y);$("era").textContent=eraOf(y);
+ $("sl").value=y;$("num").value=Math.abs(y)||0;$("bc").value=y<0?"-1":"1";
+ let near=E.filter(e=>Math.abs(e[0]-y)<=60);
+ if(near.length){$("h1").textContent="Энэ үеийн нээлтүүд";}
+ else{
+  const p=[...E].reverse().find(e=>e[0]<y),n=E.find(e=>e[0]>y);
+  near=[p,n].filter(Boolean);$("h1").textContent="Энэ жил онцгой нээлт алга. Хамгийн ойрхон нь:";
+ }
+ $("now").innerHTML=near.map(e=>card(e,y)).join("");
+ const past=E.filter(e=>e[0]<=y);
+ $("cnt").textContent=past.length+" / "+E.length+" гол нээлт";
+ $("pb").style.width=(past.length/E.length*100)+"%";
+ $("past").innerHTML=past.map(e=>`<button class="j" data-y="${e[0]}">${fy(e[0])}</button>`).join("")||"<span class='note'>Энэ хүртэл бичигдсэн нээлт алга.</span>";
+}
+$("sl").oninput=e=>render(+e.target.value);
+function fromNum(){let v=Math.abs(parseInt($("num").value)||0);v*=+$("bc").value;render(Math.max(-3000,Math.min(2025,v)))}
+$("num").onchange=fromNum;$("bc").onchange=fromNum;
+document.body.addEventListener("click",e=>{const b=e.target.closest("button.j");if(b&&b.dataset.y!==undefined){render(+b.dataset.y);scrollTo({top:0,behavior:"smooth"})}});
+$("jumps").innerHTML=[[-3000,"Эхлэл"],[-300,"Евклид"],[820,"Алгебр"],[1665,"Матан"],[1936,"Тьюринг"],[2003,"Орчин үе"]].map(a=>`<button class="j" data-y="${a[0]}">${a[1]}</button>`).join("");
+render(-300);
+
+const P=[
+["Алгебр","x² − 5x + 6 = 0 тэгшитгэлийг бод.","x = 2 эсвэл x = 3","(x − 2)(x − 3) = 0 гэж үржигдэхүүнд задалж, тус бүрийг тэгтэй тэнцүүлнэ."],
+["Алгебр","2x − 3 > 7 тэнцэтгэл бишийг бод.","x > 5","2x > 10 тул x > 5."],
+["Алгебр","80000₮-ийн барааг 25%-иар хямдруулбал шинэ үнэ хэд вэ?","60000₮","80000 · (1 − 0,25) = 80000 · 0,75 = 60000."],
+["Логарифм","log₂ 32 + log₃ 9 илэрхийллийн утгыг ол.","7","2⁵ = 32 тул log₂ 32 = 5. 3² = 9 тул log₃ 9 = 2. Нийлбэр нь 5 + 2 = 7."],
+["Прогресс","Арифметик прогрессийн a₁ = 3, d = 4 бол a₁₀ ба S₁₀-ийг ол.","a₁₀ = 39, S₁₀ = 210","a₁₀ = 3 + 9·4 = 39. S₁₀ = 10·(3 + 39)/2 = 210."],
+["Прогресс","Геометр прогрессийн b₁ = 2, q = 3 бол эхний 5 гишүүний нийлбэрийг ол.","242","S₅ = b₁(q⁵ − 1)/(q − 1) = 2·(243 − 1)/2 = 242."],
+["Уламжлал ба интеграл","f(x) = x³ − 3x² + 2 бол f′(3)-ыг ол.","9","f′(x) = 3x² − 6x. f′(3) = 27 − 18 = 9."],
+["Уламжлал ба интеграл","∫₀² (3x² + 1) dx интегралыг бодно уу.","10","Эх функц нь x³ + x. (8 + 2) − 0 = 10."],
+["Тригонометр","α хурц өнцөг, sin α = 3/5 бол cos α ба tg α-г ол.","cos α = 4/5, tg α = 3/4","cos²α = 1 − 9/25 = 16/25. α хурц тул cos α = 4/5. tg α = sin α / cos α = 3/4."],
+["Геометр","Тэгш өнцөгт гурвалжны катетууд 6 ба 8 бол гипотенуз ба талбайг ол.","Гипотенуз 10, талбай 24","c² = 36 + 64 = 100, c = 10. S = 6·8/2 = 24."],
+["Геометр","Радиус нь 5 тойргийн урт ба талбайг ол.","Урт 10π, талбай 25π","C = 2πr = 10π. S = πr² = 25π."],
+["Геометр","Цилиндрийн суурийн радиус 3, өндөр 4 бол эзлэхүүнийг ол.","36π","V = πr²h = π·9·4 = 36π."],
+["Магадлал","Шоог нэг удаа хаяхад 5-аас багагүй тоо буух магадлалыг ол.","1/3","Таатай үр дүн нь 5, 6 буюу 2, нийт 6. P = 2/6 = 1/3."],
+["Магадлал","5 хүнээс 2 хүнийг хэдэн янзаар сонгох вэ?","10","C(5,2) = 5!/(2!·3!) = 10."]
+];
+let cur="Бүгд";
+function rp(){
+ const t=["Бүгд",...new Set(P.map(x=>x[0]))];
+ $("tp").innerHTML=t.map(x=>`<button class="j" data-tp="${x}"${x===cur?' style="background:var(--ac);color:#fff;border-color:var(--ac)"':''}>${x}</button>`).join("");
+ $("pl").innerHTML=P.filter(x=>cur==="Бүгд"||x[0]===cur).map((x,i)=>`<div class="ev"><span class="tg">${x[0]}</span><p class="q">${x[1]}</p><details><summary>Хариу ба бодолт</summary><p><b style="display:inline;font-size:1rem">Хариу:</b> ${x[2]}</p><p>${x[3]}</p></details></div>`).join("");
+}
+document.body.addEventListener("click",e=>{
+ const a=e.target.closest("[data-tp]");if(a){cur=a.dataset.tp;rp();return}
+ const b=e.target.closest(".tab");if(b){
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
+  $("v1").hidden=b.dataset.t!=="v1";$("v2").hidden=b.dataset.t!=="v2";scrollTo({top:0});
+ }
+});
+rp();
+</script>
+</body>
+</html>
